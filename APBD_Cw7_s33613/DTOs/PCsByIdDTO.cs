@@ -1,13 +1,14 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
+﻿
+using APBD_Cw7_s33613.DTOs;
 
-namespace APBD_Cw7_s33613.Modules;
-[Table("Components")]
-public class ComponentsDTO
+namespace APBD_Cw7_s33613.Modules; 
+public class PCsByIdDTO
 {
-    public string Code {get; set;} = string.Empty;
+    public int Id {get; set;}
     public string Name {get; set;} = string.Empty;
-    public string Description {get; set;} = string.Empty;
-    public int ComponentManufacturesId {get; set;}
-    public int ComponentTypesId {get; set;}
+    public float Weight {get; set;}
+    public int Warranty {get; set;}
+    public DateTime CreatedAt {get; set;} = DateTime.Now;
+    public int Stock {get; set;}
+    public IEnumerable<ComponentsDTO> components {get; set;}
 }
